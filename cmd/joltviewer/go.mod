@@ -1,9 +1,9 @@
-module github.com/akhenakh/gojoltc/cmd/joltviewer
+module github.com/mikaib/gojoltc/cmd/joltviewer
 
 go 1.27.1
 
 require (
-	github.com/akhenakh/gojoltc v0.0.0
+	github.com/mikaib/gojoltc v0.0.0
 	github.com/gen2brain/raylib-go/raylib v0.60.1
 )
 
@@ -13,4 +13,4 @@ require (
 	golang.org/x/exp v0.0.0-20240506185415-9bf2ced13842 // indirect
 )
 
-replace github.com/akhenakh/gojoltc => ../..
+replace github.com/mikaib/gojoltc => ../..

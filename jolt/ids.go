@@ -1,6 +1,6 @@
 package jolt
 
-import "github.com/akhenakh/gojoltc/internal/joltc"
+import "github.com/mikaib/gojoltc/internal/joltc"
 
 // Identifier and layer types, re-exported from the cgo bindings.
 type (

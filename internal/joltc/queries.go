@@ -7,7 +7,7 @@ package joltc
 */
 import "C"
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // BroadPhaseQuery is a broad-phase collision query interface.
 type BroadPhaseQuery struct {

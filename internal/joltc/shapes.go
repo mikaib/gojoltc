@@ -11,7 +11,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // shapeSettings is the common base for the concrete shape settings types. Its

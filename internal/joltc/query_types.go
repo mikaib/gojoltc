@@ -4,7 +4,7 @@ package joltc
 // and the public package can reference them; the C conversion methods stay in
 // the cgo file.
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // QueryOptions bundles the optional filters for a query. A nil field (or a nil
 // *QueryOptions) disables that filter.

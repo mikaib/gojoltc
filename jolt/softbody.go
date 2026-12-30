@@ -1,6 +1,6 @@
 package jolt
 
-import "github.com/akhenakh/gojoltc/internal/joltc"
+import "github.com/mikaib/gojoltc/internal/joltc"
 
 // Soft body types, re-exported from the bindings.
 type (

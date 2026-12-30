@@ -1,6 +1,6 @@
 package jolt
 
-import "github.com/akhenakh/gojoltc/internal/joltc"
+import "github.com/mikaib/gojoltc/internal/joltc"
 
 // PhysicsMaterial assigns friction/restitution/color to a shape or sub-shape.
 type PhysicsMaterial = joltc.PhysicsMaterial

@@ -24,7 +24,7 @@ import (
 	"runtime/cgo"
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 func (o *QueryOptions) cfilters() (bp *C.JPH_BroadPhaseLayerFilter, ol *C.JPH_ObjectLayerFilter, bf *C.JPH_BodyFilter, sf *C.JPH_ShapeFilter) {

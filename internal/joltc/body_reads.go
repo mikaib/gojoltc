@@ -16,7 +16,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // Compile-time checks that the Go math types are byte-compatible with the C

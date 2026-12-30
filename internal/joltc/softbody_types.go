@@ -1,6 +1,6 @@
 package joltc
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // Soft body value types. These mirror the C structs in layout; the cgo side
 // asserts the sizes before passing slices of them straight to C.

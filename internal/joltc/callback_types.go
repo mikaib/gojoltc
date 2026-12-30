@@ -1,6 +1,6 @@
 package joltc
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // Pure value types shared by the callbacks implementation and the cgo-less
 // stub. Anything holding a C pointer lives in the cgo files.

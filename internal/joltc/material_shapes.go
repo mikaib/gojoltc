@@ -10,7 +10,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // Materials can be attached to shapes where joltc exposes it (plane and tapered

@@ -8,7 +8,7 @@
 // misbehaving. The handle types carry no state.
 package joltc
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // DefaultConvexRadius mirrors JPH_DEFAULT_CONVEX_RADIUS.
 const DefaultConvexRadius float32 = 0.05

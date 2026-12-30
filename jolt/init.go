@@ -1,6 +1,6 @@
 package jolt
 
-import "github.com/akhenakh/gojoltc/internal/joltc"
+import "github.com/mikaib/gojoltc/internal/joltc"
 
 // Init starts the Jolt engine. It is reference counted: each call must be
 // paired with a call to Shutdown.

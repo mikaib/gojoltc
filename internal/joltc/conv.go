@@ -7,7 +7,7 @@ package joltc
 */
 import "C"
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // Conversions between pure-Go vecmath values and their C counterparts. These
 // keep C types confined to this package.

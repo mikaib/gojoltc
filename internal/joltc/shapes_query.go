@@ -10,7 +10,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // BoxHalfExtent returns the half extent of a box shape.

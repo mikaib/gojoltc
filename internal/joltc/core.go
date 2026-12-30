@@ -11,7 +11,7 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // DefaultConvexRadius mirrors JPH_DEFAULT_CONVEX_RADIUS.

@@ -12,7 +12,7 @@ import (
 	"math"
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // Compile-time checks that the Go mesh value types are byte-compatible with the

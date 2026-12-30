@@ -1,6 +1,6 @@
 package joltc
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // Mesh and height field value types. The cgo side asserts their sizes before
 // passing slices straight to C.

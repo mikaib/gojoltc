@@ -21,7 +21,7 @@ import (
 
 	rl "github.com/gen2brain/raylib-go/raylib"
 
-	"github.com/akhenakh/gojoltc/jolt"
+	"github.com/mikaib/gojoltc/jolt"
 )
 
 const (

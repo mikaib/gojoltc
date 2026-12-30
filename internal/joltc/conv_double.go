@@ -7,7 +7,7 @@ package joltc
 */
 import "C"
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // In double precision, JPH_RVec3 holds three doubles and JPH_RMat4 is three
 // float32 columns plus a double translation column.

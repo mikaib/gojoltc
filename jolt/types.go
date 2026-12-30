@@ -1,6 +1,6 @@
 package jolt
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // Math types are re-exported from the pure-Go internal/vecmath package so that
 // callers use them through the public jolt package.

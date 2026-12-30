@@ -1,6 +1,6 @@
 package jolt
 
-import "github.com/akhenakh/gojoltc/internal/joltc"
+import "github.com/mikaib/gojoltc/internal/joltc"
 
 // Core engine types. Handles are defined in the cgo bindings and re-exported
 // here; their methods are part of this package's API.

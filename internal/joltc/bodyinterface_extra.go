@@ -11,7 +11,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // PhysicsMaterial assigns friction/restitution/color to a shape or sub-shape.

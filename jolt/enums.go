@@ -1,6 +1,6 @@
 package jolt
 
-import "github.com/akhenakh/gojoltc/internal/joltc"
+import "github.com/mikaib/gojoltc/internal/joltc"
 
 // Enum types mirror the joltc C enums. Their values are verified against the C
 // header by the bindings' test suite.

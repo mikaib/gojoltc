@@ -11,7 +11,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // NewWheelSettingsWV creates wheel settings for a wheeled vehicle. The returned

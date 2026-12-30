@@ -4,6 +4,6 @@
 package joltc
 
 /*
-#cgo LDFLAGS: -L${SRCDIR}/../native/single/lib -ljoltc -lJolt
+#cgo LDFLAGS: -L${SRCDIR}/../native/single/lib -ljoltc -lJolt -lstdc++ -lm
 */
 import "C"

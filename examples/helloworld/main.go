@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/akhenakh/gojoltc/jolt"
+	"github.com/mikaib/gojoltc/jolt"
 )
 
 const (

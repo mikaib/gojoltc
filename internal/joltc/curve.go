@@ -11,7 +11,7 @@ import "C"
 import (
 	"unsafe"
 
-	"github.com/akhenakh/gojoltc/internal/vecmath"
+	"github.com/mikaib/gojoltc/internal/vecmath"
 )
 
 // Compile-time check that vecmath.Point matches JPH_Point (we pass slices).

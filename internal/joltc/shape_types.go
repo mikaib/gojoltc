@@ -1,6 +1,6 @@
 package joltc
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // MassProperties holds a shape's mass and inertia tensor (JPH_MassProperties).
 type MassProperties struct {

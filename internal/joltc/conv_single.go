@@ -7,7 +7,7 @@ package joltc
 */
 import "C"
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // In single precision, JPH_RVec3/JPH_RMat4 are aliases of JPH_Vec3/JPH_Mat4.
 

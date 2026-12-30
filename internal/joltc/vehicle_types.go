@@ -1,6 +1,6 @@
 package joltc
 
-import "github.com/akhenakh/gojoltc/internal/vecmath"
+import "github.com/mikaib/gojoltc/internal/vecmath"
 
 // VehicleEngineSettings mirrors JPH_VehicleEngineSettings (the normalizedTorque
 // curve is omitted).

@@ -1,0 +1,1 @@
+joltc=2bbcf73b1bec261e0351814662922f1b4784454c jolt=e77f175595e64cb44218cc9d9d56fc365ad0e36a variant=single type=Release sanitize=OFF debug_renderer=ON profiler=OFF asserts=OFF avx512=OFF lto=OFF

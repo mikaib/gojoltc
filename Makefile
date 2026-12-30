@@ -2,7 +2,7 @@ SHELL := /usr/bin/env bash
 
 GO ?= go
 GOFLAGS ?=
-SINGLE_LIB := internal/native/single/lib/libjoltc.a
+SINGLE_LIB := internal/native/single/lib/$(shell $(GO) env GOOS)_$(shell $(GO) env GOARCH)/libjoltc.a
 DOUBLE_LIB := internal/native/double/lib/libjoltc_double.a
 GO_SOURCES := $(shell find . -name '*.go' -not -path './third_party/*' -not -path './internal/native/*')
 

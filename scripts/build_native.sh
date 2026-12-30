@@ -22,8 +22,8 @@ case "$variant" in
 esac
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-joltc_src="$root/third_party/joltc"
-jolt_src="$root/third_party/JoltPhysics"
+joltc_src="${JOLTC_SRC:-$root/third_party/joltc}"
+jolt_src="${JOLT_SRC:-$root/third_party/JoltPhysics}"
 
 : "${JOLTC_SANITIZE:=OFF}"
 if [[ "$JOLTC_SANITIZE" != "OFF" ]]; then
@@ -33,6 +33,9 @@ else
 fi
 build_dir="$root/internal/native/build-$out_variant"
 out_dir="$root/internal/native/$out_variant/lib"
+if [[ "$out_variant" == "single" ]]; then
+  out_dir="$out_dir/${JOLTC_PLATFORM:-$(go env GOOS)_$(go env GOARCH)}"
+fi
 
 if [[ ! -f "$joltc_src/include/joltc.h" || ! -f "$jolt_src/Build/CMakeLists.txt" ]]; then
   echo "error: submodules missing; run: git submodule update --init --recursive" >&2
@@ -97,7 +100,7 @@ cmake -S "$joltc_src" -B "$build_dir" \
   -DTARGET_PERFORMANCE_TEST=OFF \
   -DTARGET_SAMPLES=OFF \
   -DTARGET_VIEWER=OFF \
-  ${extra[@]+"${extra[@]}"}
+  ${extra[@]+"${extra[@]}"} ${JOLTC_CMAKE_ARGS:-}
 
 echo ">> building joltc ($JOLTC_JOBS jobs)"
 cmake --build "$build_dir" --config "$JOLTC_BUILD_TYPE" -j "$JOLTC_JOBS"

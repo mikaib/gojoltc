@@ -1,0 +1,94 @@
+name: native
+
+on:
+  push:
+    branches: [prebuilt-libs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  JOLTC_REV: 2bbcf73b1bec261e0351814662922f1b4784454c
+  JOLT_REV: e77f175595e64cb44218cc9d9d56fc365ad0e36a
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-22.04, platform: linux_amd64 }
+          - { os: ubuntu-22.04-arm, platform: linux_arm64 }
+          - { os: macos-15, platform: darwin_arm64 }
+          - { os: macos-15-intel, platform: darwin_amd64 }
+          - { os: windows-latest, platform: windows_amd64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    env:
+      CGO_ENABLED: 1
+      MACOSX_DEPLOYMENT_TARGET: '13.0'
+      JOLTC_PLATFORM: ${{ matrix.platform }}
+    steps:
+      - run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache: false
+
+      - name: fetch sources
+        run: |
+          fetch() {
+            git init -q "$2"
+            git -C "$2" fetch -q --depth 1 "https://github.com/$1" "$3"
+            git -C "$2" checkout -q FETCH_HEAD
+          }
+          fetch amerkoleci/joltc build/joltc "$JOLTC_REV"
+          fetch jrouwe/JoltPhysics build/JoltPhysics "$JOLT_REV"
+
+      - name: use mingw
+        if: runner.os == 'Windows'
+        run: |
+          echo "CC=gcc" >> "$GITHUB_ENV"
+          echo "CXX=g++" >> "$GITHUB_ENV"
+          echo "CMAKE_GENERATOR=MinGW Makefiles" >> "$GITHUB_ENV"
+
+      - name: build
+        run: |
+          rm -rf "internal/native/single/lib/$JOLTC_PLATFORM"
+          JOLTC_SRC="$PWD/build/joltc" JOLT_SRC="$PWD/build/JoltPhysics" scripts/build_native.sh single
+
+      - name: test
+        run: |
+          go run ./examples/helloworld | tee result.txt
+          grep -F '(0.00, 0.48, 0.00)' result.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: internal/native/single/lib/${{ matrix.platform }}
+          include-hidden-files: true
+          if-no-files-found: error
+
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: internal/native/single/lib
+
+      - name: commit libraries
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f internal/native/single/lib
+          git diff --cached --quiet || git commit -m "update prebuilt native libraries"
+          git push
